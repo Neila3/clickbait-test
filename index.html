@@ -87,7 +87,18 @@
         <label><input type="radio" name="nachrichtenzeit" value="Mehr als 30 Minuten"> Mehr als 30 Minuten</label>
         <label><input type="radio" name="nachrichtenzeit" value="Ich bin nur online, um mich über Tagesaktualitäten zu informieren"> Ich bin nur online, um mich über Tagesaktualitäten zu informieren</label>
       </div></div>
-      <div class="frage"><label for="freizeit">7. Mit was beschäftigst du dich in deiner Freizeit?</label><textarea id="freizeit" maxlength="1000" required></textarea></div>
+    <div class="frage">
+  <span class="frage-titel">7. Wie verbringst du deine Freizeit? (Mehrfachauswahl möglich)</span>
+  <div class="optionen">
+    <label><input type="checkbox" name="freizeit" value="Sport in einem Verein"> Sport in einem Verein (z. B. Fussball, Volleyball)</label>
+    <label><input type="checkbox" name="freizeit" value="Sport ausserhalb eines Vereins"> Sport ausserhalb eines Vereins (z. B. Fitnessstudio, Joggen)</label>
+    <label><input type="checkbox" name="freizeit" value="Musikunterricht"> Musikunterricht (z. B. Klavier, Gesang, Gitarre)</label>
+    <label><input type="checkbox" name="freizeit" value="Gaming"> Gaming</label>
+    <label><input type="checkbox" name="freizeit" value="Lesen"> Lesen</label>
+    <label><input type="checkbox" name="freizeit" value="Andere Hobbys"> Andere Hobbys</label>
+    <label><input type="checkbox" name="freizeit" value="Keine regelmässigen Freizeitaktivitäten"> Keine regelmässigen Freizeitaktivitäten</label>
+  </div>
+</div>
       <div class="frage"><span class="frage-titel">8. Welche Medien nutzt du am häufigsten? (Mehrfachauswahl möglich)</span><div class="optionen">
         <label><input type="checkbox" name="medien" value="TV"> TV</label>
         <label><input type="checkbox" name="medien" value="Radio"> Radio</label>
@@ -233,7 +244,7 @@ document.getElementById("fragebogenForm").addEventListener("submit", async event
   const medien = werte("medien");
   const interessen = werte("interessen");
   const portale = werte("portale");
-  if (!medien.length || !interessen.length || !portale.length) {
+  if (!werte("freizeit").length || !medien.length || !interessen.length || !portale.length) {
     zeigeMeldung("Bitte wähle bei den Fragen zu Medien, Interessen und Nachrichtenportalen mindestens eine Antwort.", true);
     return;
   }
@@ -251,7 +262,7 @@ document.getElementById("fragebogenForm").addEventListener("submit", async event
     notensumme_unbekannt:notensummeUnbekannt,
     onlinezeit:form.querySelector('input[name="onlinezeit"]:checked').value,
     nachrichtenzeit:form.querySelector('input[name="nachrichtenzeit"]:checked').value,
-    freizeit:document.getElementById("freizeit").value.trim(),
+    freizeit:werte("freizeit").join(", "),
     medien,interessen,
     clickbait_klick:form.querySelector('input[name="clickbait_klick"]:checked').value,
     clickbait_warum:document.getElementById("clickbaitWarum").value.trim(),
