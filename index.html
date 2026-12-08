@@ -113,7 +113,16 @@
         <label><input type="radio" name="selbsteinschaetzung" value="4"> 4</label>
         <label><input type="radio" name="selbsteinschaetzung" value="5"> 5</label>
       </div></div>
-      <div class="frage"><span class="frage-titel">12. Welche Nachrichtenportale nutzt du am häufigsten? (Mehrfachauswahl möglich)</span><div class="optionen">
+      <div class="frage">
+  <span class="frage-titel">12. Wie oft liest du Print-Nachrichtenartikel?</span>
+  <div class="optionen">
+    <label><input type="radio" name="print_nachrichten" value="Nie" required> Nie</label>
+    <label><input type="radio" name="print_nachrichten" value="Selten"> Selten</label>
+    <label><input type="radio" name="print_nachrichten" value="Häufig"> Häufig</label>
+    <label><input type="radio" name="print_nachrichten" value="Immer"> Immer</label>
+  </div>
+</div>
+      <div class="frage"><span class="frage-titel">13. Welche Nachrichtenportale nutzt du am häufigsten? (Mehrfachauswahl möglich)</span><div class="optionen">
         <label><input type="checkbox" name="portale" value="Blick"> Blick</label>
         <label><input type="checkbox" name="portale" value="20 Minuten"> 20 Minuten</label>
         <label><input type="checkbox" name="portale" value="SRF"> SRF</label>
@@ -248,6 +257,7 @@ document.getElementById("fragebogenForm").addEventListener("submit", async event
     clickbait_warum:document.getElementById("clickbaitWarum").value.trim(),
     selbsteinschaetzung:Number(form.querySelector('input[name="selbsteinschaetzung"]:checked').value),
     portale,
+    print_nachrichten:form.querySelector('input[name="print_nachrichten"]:checked').value,
     portal_andere_text:document.getElementById("portalAndereText").value.trim() || null
   };
 
